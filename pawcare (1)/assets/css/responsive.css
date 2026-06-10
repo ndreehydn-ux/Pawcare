@@ -1,0 +1,178 @@
+/* =============================================
+   RESPONSIVE.CSS — PawCare
+   Mobile-first → proper desktop expansion
+   Breakpoints: 480 | 768 | 1024 | 1440
+   ============================================= */
+
+/* ── Base resets ── */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+img { max-width: 100%; height: auto; }
+
+/* ─────────────────────────────────────────
+   MOBILE ≤ 480px
+───────────────────────────────────────── */
+@media (max-width: 480px) {
+  /* Home */
+  .hero-banner           { height: 160px; margin: 12px; }
+  .hero-banner-title     { font-size: 18px; }
+  .home-section          { padding: 16px; }
+  .section-title         { font-size: 15px; }
+  /* service-grid is 2x2 by default */
+  .service-card          { padding: 14px 10px; }
+  .service-icon          { width: 50px; height: 50px; font-size: 24px; }
+  .service-card h3       { font-size: 12px; }
+
+  /* Shop */
+  .product-grid          { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .shop-filter-scroll    { gap: 6px; }
+  .filter-chip           { padding: 5px 12px; font-size: 11px; }
+
+  /* Booking */
+  .booking-tabs          { gap: 6px; }
+  .booking-tab           { padding: 7px 12px; font-size: 12px; }
+
+  /* Profile */
+  .profile-card          { padding: 24px 16px; }
+  .profile-avatar        { width: 72px; height: 72px; }
+  .profile-name          { font-size: 16px; }
+
+  /* Bottom nav */
+  .bottom-nav-item span  { font-size: 9px; }
+  .nav-icon              { font-size: 20px; }
+}
+
+/* ─────────────────────────────────────────
+   TABLET ≤ 768px
+───────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Keep bottom nav at bottom on tablet too */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; top: auto;
+    width: 100%; height: var(--bottom-nav-height);
+    flex-direction: row;
+    border-right: none; border-top: 1px solid var(--border);
+    padding: 0;
+  }
+  .bottom-nav::before { display: none; }
+  .bottom-nav-item {
+    flex: 1; flex-direction: column; justify-content: center;
+    padding: 8px 0; width: auto;
+  }
+  .bottom-nav-item.active { background: transparent; }
+  .bottom-nav-item.active::after {
+    display: block; position: absolute; bottom: 4px;
+    width: 4px; height: 4px; border-radius: 50%; background: var(--primary);
+  }
+
+  .app-wrapper { padding-left: 0; }
+
+  /* Home */
+  .home-topbar { padding: 14px 16px; }
+  .hero-banner { margin: 12px 16px; height: 200px; }
+  .home-section { padding: 16px; }
+  .service-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .featured-products { display: flex; overflow-x: auto; }
+  .reviews-scroll { display: flex; overflow-x: auto; }
+  .promo-banner { margin: 0 16px 16px; }
+  .site-footer { margin-bottom: var(--bottom-nav-height); }
+
+  /* Shop */
+  .shop-header { padding: 14px 16px; }
+  .shop-promo-strip { padding: 10px 16px; }
+  .shop-search-bar { margin: 8px 16px; }
+  .shop-filter-scroll { padding: 0 16px; }
+  .shop-sort-row { padding: 0 16px; }
+  .product-grid { padding: 0 16px; grid-template-columns: repeat(2,1fr); gap: 12px; }
+  .product-detail-page { padding-bottom: 100px; }
+
+  /* Bookings */
+  .booking-tabs { padding: 0 16px; }
+  .booking-list { padding: 0 16px; }
+
+  /* Profile */
+  .profile-menu { margin: 0 16px; }
+  .faq-list { padding: 0 16px; }
+  .legal-content { padding: 16px; }
+}
+
+/* ─────────────────────────────────────────
+   DESKTOP ≥ 1024px  — FULL LAYOUT
+   Nav becomes left sidebar, content expands
+───────────────────────────────────────── */
+@media (min-width: 1024px) {
+  /* Keep phone layout — all content stays inside 430px wrapper.
+     Only admin panel expands since it uses .admin-layout not .app-wrapper */
+
+  /* ── Admin ── */
+  .admin-sidebar { position: fixed; left: 0; top: 0; width: var(--sidebar-w, 240px); height: 100vh; }
+  .admin-main    { margin-left: var(--sidebar-w, 240px); }
+  .admin-content { padding: 24px 40px; }
+
+  /* Toast bottom-right on desktop for admin */
+  .admin-body .toast-container {
+    position: fixed; bottom: 24px; right: 24px; left: auto;
+    transform: none; width: auto; max-width: 380px;
+  }
+}
+
+/* ─────────────────────────────────────────
+   WIDE DESKTOP ≥ 1440px
+───────────────────────────────────────── */
+/* 1440px: stays phone-sized in 430px wrapper — no overrides needed */
+
+/* ── Touch device: remove hover side-effects ── */
+@media (hover: none) {
+  .service-card:hover    { transform: none; }
+  .product-card:hover    { transform: none; }
+  .groomer-card:hover    { transform: none; }
+  .review-card:hover     { box-shadow: var(--shadow-xs); }
+  .address-card:hover    { box-shadow: var(--shadow-xs); }
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar        { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #ddd; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #bbb; }
+
+/* ── Horizontal scroll containers ── */
+.scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scroll-x::-webkit-scrollbar { display: none; }
+
+/* ── Safe area (iPhone notch / home bar) ── */
+@supports (padding: max(0px)) {
+  @media (max-width: 1023px) {
+    .bottom-nav { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  }
+}
+
+/* ── Print ── */
+@media print {
+  .bottom-nav, .admin-sidebar, .admin-topbar { display: none !important; }
+  .admin-main { margin-left: 0 !important; }
+  .app-wrapper { padding-left: 0 !important; }
+}
+
+/* ── Landscape mobile ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-banner            { height: 140px; }
+  .bottom-nav             { padding: 4px 0 8px; }
+  .bottom-nav-item span   { font-size: 9px; }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

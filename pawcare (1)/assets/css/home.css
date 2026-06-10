@@ -1,0 +1,328 @@
+/* ============================================================
+   PawCare — Home CSS
+   ============================================================ */
+
+/* ── Hero Banner ─────────────────────────────────────────── */
+.hero-banner {
+  display: block;
+  margin: 0 20px 4px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  height: 200px;
+  cursor: pointer;
+}
+.hero-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.hero-banner:hover img { transform: scale(1.04); }
+.hero-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.hero-banner-tag {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: fit-content;
+}
+.hero-banner-title {
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.2;
+  text-transform: lowercase;
+  letter-spacing: -0.3px;
+}
+.hero-banner-meta {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.85);
+  font-weight: 500;
+}
+
+/* ── Service Grid ────────────────────────────────────────── */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 14px 18px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  text-align: center;
+  transition: var(--transition);
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-primary);
+  border: 1.5px solid transparent;
+}
+.service-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-orange);
+  transform: translateY(-3px);
+}
+.service-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+.service-card h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+.service-card span {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── Promo Banner ────────────────────────────────────────── */
+.promo-banner {
+  margin: 4px 20px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--warm-amber) 100%);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  overflow: hidden;
+  position: relative;
+  transition: var(--transition);
+}
+.promo-banner:hover { transform: scale(1.01); box-shadow: var(--shadow-orange); }
+.promo-banner-content { flex: 1; }
+.promo-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 4px;
+}
+.promo-banner h3 {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.promo-banner p {
+  font-size: 11px;
+  color: rgba(255,255,255,0.85);
+}
+.promo-banner strong {
+  background: rgba(255,255,255,0.25);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.promo-cta {
+  display: inline-block;
+  margin-top: 8px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+.promo-banner-dog { font-size: 56px; line-height: 1; flex-shrink: 0; }
+
+/* ── Featured Products Horizontal Scroll ─────────────────── */
+.featured-products {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.featured-products::-webkit-scrollbar { display: none; }
+.product-card-mini {
+  flex-shrink: 0;
+  width: 140px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+.product-card-mini:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.product-card-mini-img {
+  height: 110px;
+  overflow: hidden;
+  background: var(--gray-100);
+  position: relative;
+}
+.product-card-mini-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.product-card-mini:hover .product-card-mini-img img { transform: scale(1.06); }
+.product-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.product-card-mini-info { padding: 8px 10px 10px; }
+.product-name-mini {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.4;
+}
+.product-price-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+.product-rating-mini {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* ── Reviews Horizontal Scroll ───────────────────────────── */
+.reviews-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.reviews-scroll::-webkit-scrollbar { display: none; }
+.review-card {
+  flex-shrink: 0;
+  width: 260px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-xs);
+  border: 1.5px solid var(--border);
+}
+.review-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.review-card-header img {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.review-card-header strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+.review-card-header span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.review-service-badge {
+  margin-left: auto;
+  background: var(--primary-pale);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.review-stars {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.review-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.review-date {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* ── FAQ Preview ─────────────────────────────────────────── */
+.faq-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.faq-preview-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--bg-input);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.faq-preview-item:hover {
+  background: var(--primary-pale);
+  color: var(--primary);
+}
+.faq-arrow { font-size: 18px; color: var(--text-muted); }

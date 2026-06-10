@@ -1,0 +1,133 @@
+/* ============================================================
+   PawCare — Admin CSS
+   ============================================================ */
+:root { --sidebar-w: 240px; }
+
+/* ── Admin layout ─────────────────────────────────────────── */
+.admin-body  { margin:0; padding:0; font-family:'Poppins',sans-serif; background:#F9F5F0; -webkit-font-smoothing:antialiased; }
+.admin-layout{ display:flex; min-height:100vh; }
+.admin-main  { margin-left:var(--sidebar-w); flex:1; min-height:100vh; background:#F9F5F0; display:flex; flex-direction:column; }
+.admin-content{ padding:24px; flex:1; }
+
+/* ── Topbar ───────────────────────────────────────────────── */
+.admin-topbar {
+  background:#fff; border-bottom:1px solid #F0EAE2; padding:0 24px;
+  height:58px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:100;
+  box-shadow:0 1px 8px rgba(0,0,0,.05);
+}
+.admin-topbar-title {
+  font-size:16px; font-weight:700; color:#1A1108;
+  display:flex; align-items:center; gap:8px;
+}
+.service-icon {
+  width:30px; height:30px; background:#FFF3E6; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; font-size:14px;
+}
+
+/* ── Tabs ─────────────────────────────────────────────────── */
+.admin-tabs {
+  display:flex; gap:0; background:#fff; border-bottom:1px solid #F0EAE2;
+  overflow-x:auto; scrollbar-width:none; padding:0 24px;
+  flex-shrink:0;
+}
+.admin-tabs::-webkit-scrollbar { display:none; }
+.admin-tab {
+  padding:13px 18px; font-size:13px; font-weight:600; color:#9B8B7E;
+  border:none; background:none; cursor:pointer; white-space:nowrap;
+  border-bottom:2.5px solid transparent; transition:.2s; font-family:'Poppins',sans-serif;
+}
+.admin-tab.active { color:#E8742A; border-bottom-color:#E8742A; }
+.admin-tab:hover  { color:#E8742A; }
+
+/* ── Stat cards ───────────────────────────────────────────── */
+.admin-stats-row {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px; margin-bottom:20px;
+}
+.admin-stat-card {
+  background:#fff; border-radius:16px; padding:18px 16px;
+  box-shadow:0 2px 10px rgba(0,0,0,.055); border:1.5px solid #F5EAE0;
+  display:flex; flex-direction:column; gap:6px;
+}
+.stat-icon {
+  width:40px; height:40px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom:4px;
+}
+.stat-icon.orange{ background:#FFF3E6; }
+.stat-icon.blue  { background:#EFF6FF; }
+.stat-icon.green { background:#F0FDF4; }
+.stat-icon.red   { background:#FEF2F2; }
+.stat-icon.purple{ background:#F5F3FF; }
+.stat-value { font-size:22px; font-weight:900; color:#1A1108; line-height:1; }
+.stat-label { font-size:11px; color:#9B8B7E; font-weight:600; line-height:1.3; }
+
+/* ── Content cards ────────────────────────────────────────── */
+.admin-card {
+  background:#fff; border-radius:16px; padding:20px;
+  box-shadow:0 2px 10px rgba(0,0,0,.055); border:1.5px solid #F5EAE0; margin-bottom:16px;
+}
+.admin-card-header {
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;
+}
+.admin-card-title { font-size:15px; font-weight:700; color:#1A1108; }
+.admin-card-action { font-size:12px; color:#E8742A; text-decoration:none; font-weight:600; }
+.admin-card-action:hover { text-decoration:underline; }
+
+/* ── 2-column grid ────────────────────────────────────────── */
+.admin-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+@media (max-width:900px) { .admin-grid-2 { grid-template-columns:1fr; } }
+
+/* ── Table ────────────────────────────────────────────────── */
+.admin-table-wrap { overflow-x:auto; }
+.admin-table {
+  width:100%; border-collapse:collapse; font-size:13px; font-family:'Poppins',sans-serif;
+}
+.admin-table thead tr { border-bottom:2px solid #F5EAE0; }
+.admin-table th {
+  padding:10px 14px; text-align:left; font-size:11px; font-weight:700;
+  color:#9B8B7E; text-transform:uppercase; letter-spacing:.5px; white-space:nowrap;
+}
+.admin-table td { padding:12px 14px; border-bottom:1px solid #F9F5F0; vertical-align:middle; }
+.admin-table tbody tr:hover { background:#FDFAF8; }
+.admin-table tbody tr:last-child td { border-bottom:none; }
+.order-id { font-family:monospace; font-size:12px; font-weight:700; color:#E8742A; }
+.table-pet { display:flex; align-items:center; gap:8px; }
+.pet-avatar {
+  width:32px; height:32px; border-radius:10px; background:#FFF3E6;
+  display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;
+}
+
+/* ── Badges ───────────────────────────────────────────────── */
+.badge {
+  display:inline-block; font-size:10px; font-weight:700; padding:3px 10px;
+  border-radius:20px; white-space:nowrap;
+}
+.badge.pending     { background:#FFF3CD; color:#856404; }
+.badge.in-progress { background:#CCE5FF; color:#004085; }
+.badge.active      { background:#D4EDDA; color:#155724; }
+.badge.walking     { background:#D4EDDA; color:#155724; }
+.badge.on-trip     { background:#D4EDDA; color:#155724; }
+.badge.completed   { background:#E9ECEF; color:#495057; }
+.badge.cancelled   { background:#F8D7DA; color:#721c24; }
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.admin-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  padding:9px 18px; border-radius:10px; border:none; cursor:pointer;
+  font-size:13px; font-weight:600; font-family:'Poppins',sans-serif; transition:.2s; text-decoration:none;
+}
+.admin-btn.primary   { background:#E8742A; color:#fff; }
+.admin-btn.primary:hover   { background:#C45E18; }
+.admin-btn.secondary { background:#F5EAE0; color:#6B5B4E; }
+.admin-btn.secondary:hover { background:#EDE0D4; }
+.admin-btn.success   { background:#D4EDDA; color:#155724; }
+.admin-btn.success:hover   { background:#c3e6cb; }
+.admin-btn.danger    { background:#F8D7DA; color:#721c24; }
+.admin-btn.danger:hover    { background:#f1aeb5; }
+.admin-btn.sm        { padding:5px 12px; font-size:11px; }
+
+/* ── Mobile responsive ────────────────────────────────────── */
+@media (max-width:900px) {
+  .admin-main    { margin-left:0; }
+  .admin-content { padding:16px; }
+  .admin-stats-row { grid-template-columns:repeat(2,1fr); gap:10px; }
+}
